@@ -1,51 +1,38 @@
-# Torre de Control Logístico (Supply Chain & OTIF Monitor)
+# Torre de Control Logístico | Executive BI Analytics
 
-Aplicación web ejecutiva en **Dark Mode** diseñada para la **trazabilidad operativa de despachos, monitoreo de cumplimiento OTIF (On-Time In-Full) y evaluación de transportistas**.
-
----
-
-## 🎯 Propósito del Proyecto (Caso de Uso)
-
-En operaciones de distribución y cadena de suministro, detectar a tiempo los pedidos retrasados y medir objetivamente el desempeño de cada operador logístico es clave para proteger el nivel de servicio al cliente. Esta herramienta permite:
-
-* **Visualizar el flujo operativo (Pipeline):** Monitorea órdenes *En Preparación*, *En Tránsito*, *Entregadas* y *Alertas de Retraso* con filtrado interactivo en un clic.
-* **Calcular automáticamente el indicador OTIF:** Evalúa si cada orden cerrada o vencida cumplió simultáneamente con la fecha prometida (*On-Time*) y la entrega completa (*In-Full*).
-* **Comparar transportistas:** Gráfico interactivo de doble eje que contrasta el porcentaje de cumplimiento OTIF frente al volumen de órdenes asignadas por operador.
+Dashboard ejecutivo en **Dark Mode** inspirado en herramientas modernas de Business Intelligence para el **monitoreo de despachos, valor de carga movilizada y cumplimiento OTIF (On-Time In-Full)**.
 
 ---
 
-## 🛠️ Stack Tecnológico y Arquitectura
+## 🎯 Características Visuales y Analíticas
 
-* **Backend:** PHP 8.2 con PDO, cálculo automático de desviaciones con `DateTime` y consultas preparadas.
-* **Base de Datos:** SQLite embebido con inicialización automática y 10 órdenes de despacho de ejemplo precargadas.
-* **Frontend:** Interfaz ejecutiva *Dark Mode* responsiva con gráficos interactivos mediante **Chart.js**.
-* **Despliegue:** Contenedor Docker (`php:8.2-apache`) listo para despliegue continuo en **Render**.
+* **Cabecera BI y Filtro Dinámico por Ruta:** Píldoras interactivas para segmentar métricas y gráficos por corredor logístico (*Norte, Central, Occidente, Oriente, Sur*).
+* **Cajón Desplegable de Importación CSV:** Permite cargar nuevos manifiestos con opción de reemplazar o anexar registros en SQLite al instante.
+* **Tarjetas KPI con Indicador Live:** Cumplimiento OTIF Global (%), Valor de Carga Movilizada ($), Órdenes Activas y Alertas de Retraso.
+* **Visualizaciones Duales (Chart.js):**
+  * Gráfico de línea con área degradada para la evolución diaria de valor movilizado.
+  * Gráfico de dona (*Doughnut*) para la distribución porcentual por estado operativo.
+* **Ranking Top 5 y Bitácora Interactiva:** Listado de los 5 despachos de mayor valor, formulario lateral de alta rápida y tabla con eliminación individual (`✕`) y exportación a CSV.
 
 ---
 
 ## 📂 Estructura del Repositorio
 
 ```text
-├── Dockerfile             # Configuración Apache + PHP 8.2 + extensión SQLite
-├── index.php              # Torre de Control Dark Mode, pipeline de estados, KPIs y Chart.js
-├── acciones.php           # Importación CSV, altas manuales y exportación de reporte OTIF
-├── db.php                 # Conexión PDO SQLite y precarga de despachos de ejemplo
-├── ejemplo_despachos.csv  # Archivo CSV de prueba listo para importar
-└── README.md              # Documentación técnica y operativa
+├── Dockerfile             # Contenedor Apache + PHP 8.2 + SQLite
+├── index.php              # Interfaz Executive BI Dark Mode y gráficos Chart.js
+├── acciones.php           # Importación CSV (reemplazar/anexar), altas, bajas y exportación
+├── db.php                 # Conexión PDO SQLite y precarga de 10 despachos de ejemplo
+├── ejemplo_despachos.csv  # Plantilla CSV lista para importar
+└── README.md              # Documentación del proyecto
 ```
 
 ---
 
-## 🚀 Ejecución Local
+## 🚀 Ejecución Local con Docker
 
-### Con Docker
 ```bash
-docker build -t supply-chain-tower .
-docker run -p 8080:80 supply-chain-tower
+docker build -t torre-control-bi .
+docker run -p 8080:80 torre-control-bi
 ```
 Abrir en el navegador: `http://localhost:8080`
-
-### Con PHP local
-```bash
-php -S localhost:8000
-```
