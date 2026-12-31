@@ -1,0 +1,5 @@
+Orden_ID,Cliente,Ruta,Transportista,Fecha_Prometida,Fecha_Entrega,Estado,Completo
+ORD-1011,Techos y Estructuras S.A.,Ruta Occidente - Sonsonate,TransCargo Express,2026-12-29,2026-12-29,Entregado,1
+ORD-1012,Alimentos Procesados,Ruta Central - San Salvador,Logística del Sur,2026-12-28,,Retrasado,1
+ORD-1013,Distribuidora Oriental,Ruta Oriente - San Miguel,Rápidos Logísticos,2027-01-03,,En Tránsito,1
+ORD-1014,Plásticos Industriales,Ruta Norte - Santa Ana,TransCargo Express,2026-12-30,2026-12-30,Entregado,0
